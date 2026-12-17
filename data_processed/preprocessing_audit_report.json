@@ -1,0 +1,134 @@
+{
+  "kaggle_dataset": "arashnic/adhd-diagnosis-data",
+  "sources_used": [
+    "patient_info.csv",
+    "CPT_II_ConnersContinuousPerformanceTest.csv",
+    "activity_data/*.csv"
+  ],
+  "sources_excluded": [
+    "hrv_data/",
+    "features.csv"
+  ],
+  "patient_info_rows_valid": 103,
+  "cpt_raw_rows": 99,
+  "cpt_removed_invalid_ids": [
+    15,
+    101
+  ],
+  "cpt_neuro_sentinel_zero_fixed_ids": [
+    65
+  ],
+  "cpt_constant_cols_removed": [
+    "Assessment Status",
+    "Type",
+    "LastTrial",
+    "Percent HitRT",
+    "Percent HitSE",
+    "Percent VarSE",
+    "Percent HitRTBlock",
+    "Percent HitSEBlock",
+    "Percent HitRTIsi",
+    "Percent HitSEIsi",
+    "Assessment Duration"
+  ],
+  "cpt_proprietary_leakage_cols_excluded": [
+    "Adhd TScore Omissions",
+    "Adhd TScore Commissions",
+    "Adhd TScore HitRT",
+    "Adhd TScore HitSE",
+    "Adhd TScore VarSE",
+    "Adhd TScore DPrime",
+    "Adhd TScore Beta",
+    "Adhd TScore Perseverations",
+    "Adhd TScore HitRTBlock",
+    "Adhd TScore HitSEBlock",
+    "Adhd TScore HitRTIsi",
+    "Adhd TScore HitSEIsi",
+    "Neuro TScore Omissions",
+    "Neuro TScore Commissions",
+    "Neuro TScore HitRT",
+    "Neuro TScore HitSE",
+    "Neuro TScore VarSE",
+    "Neuro TScore DPrime",
+    "Neuro TScore Beta",
+    "Neuro TScore Perseverations",
+    "Neuro TScore HitRTBlock",
+    "Neuro TScore HitSEBlock",
+    "Neuro TScore HitRTIsi",
+    "Neuro TScore HitSEIsi",
+    "Adhd Confidence Index",
+    "Neuro Confidence Index",
+    "Old Overall Index"
+  ],
+  "activity_files_found": 85,
+  "activity_files_valid": 85,
+  "activity_files_rejected": [],
+  "activity_non_wear_threshold_min": 180,
+  "activity_min_valid_minutes": 1440,
+  "collinear_features_dropped": [
+    "act_p95",
+    "act_mean",
+    "act_iqr",
+    "act_active_ratio_gt100",
+    "act_day_mean",
+    "cpt_hit_rt_skew",
+    "cpt_raw_hit_rt_block",
+    "act_high_burst_gt500",
+    "cpt_raw_commissions",
+    "act_hourly_std"
+  ],
+  "selected_cpt_features": [
+    "cpt_raw_omissions",
+    "cpt_raw_hit_rt",
+    "cpt_raw_hit_se",
+    "cpt_raw_var_se",
+    "cpt_raw_dprime",
+    "cpt_raw_beta",
+    "cpt_raw_perseverations",
+    "cpt_raw_hit_se_block",
+    "cpt_raw_hit_rt_isi",
+    "cpt_raw_hit_se_isi",
+    "cpt_criterion_c",
+    "cpt_hit_rt_iqr",
+    "cpt_hit_rt_cv",
+    "cpt_hit_rt_kurtosis",
+    "cpt_hit_rt_p10",
+    "cpt_lapse_rate_750ms",
+    "cpt_rt_comm_hit_ratio",
+    "cpt_rt_block_slope",
+    "cpt_omission_block6_vs_block1",
+    "cpt_post_error_slowing"
+  ],
+  "selected_activity_features": [
+    "act_median",
+    "act_std",
+    "act_cv",
+    "act_skew",
+    "act_zero_ratio",
+    "act_night_mean",
+    "act_night_day_ratio"
+  ],
+  "datasets_exported": {
+    "cpt_demographics": {
+      "path": "data_processed\\dataset_cpt_demographics_ready.csv",
+      "shape": [
+        97,
+        24
+      ]
+    },
+    "multimodal_strict": {
+      "path": "data_processed\\dataset_multimodal_cpt_activity_ready.csv",
+      "shape": [
+        79,
+        31
+      ]
+    },
+    "cpt_activity_leftjoin": {
+      "path": "data_processed\\dataset_cpt_activity_leftjoin_ready.csv",
+      "shape": [
+        97,
+        31
+      ]
+    }
+  }
+}

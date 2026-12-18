@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apoyo al Cribado TDAH — SVM (CPT-II)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SVM</div>
+        <div>
+          <h1>Cribado TDAH · Modelo SVM</h1>
+        </div>
+      </div>
+
+      <div class="preset-bar" aria-label="Casos de prueba rápidos">
+        <span class="preset-label">Cargar ejemplo:</span>
+        <button type="button" class="btn btn-ghost" data-preset="control">Riesgo bajo</button>
+        <button type="button" class="btn btn-ghost" data-preset="elevado">Riesgo elevado</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="form-column" aria-label="Ingreso de métricas CPT-II">
+      <form id="screening-form" novalidate>
+        <div id="feature-groups" class="groups-container">
+          <!-- Renderizado dinámicamente desde /api/schema -->
+        </div>
+
+        <div class="form-footer">
+          <button type="button" id="btn-reset" class="btn btn-secondary">Restablecer valores</button>
+          <button type="submit" id="btn-submit-bottom" class="btn btn-primary">
+            Ejecutar predicción
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="result-column" aria-label="Resultado de la predicción">
+      <div class="result-card sticky-card">
+        <div class="result-header">
+          <div>
+            <h2>Resultado de cribado</h2>
+          </div>
+          <span class="badge-model">22 features</span>
+        </div>
+
+        <button type="button" id="btn-submit-side" class="btn btn-primary btn-full">
+          Ejecutar predicción
+        </button>
+
+        <div id="error-box" class="error-box hidden" role="alert"></div>
+
+        <div id="result-empty" class="result-empty">
+          <p>Ingresa las métricas del test CPT-II o selecciona un caso de ejemplo y presiona <strong>Ejecutar predicción</strong>.</p>
+          <p class="muted small">El umbral recomendado de <code>0.30</code> prioriza reducir Falsos Negativos (meta Recall &gt; 0.85).</p>
+        </div>
+
+        <div id="result-output" class="result-output hidden" aria-live="polite">
+          <div class="prob-block">
+            <span class="prob-caption">Probabilidad estimada de riesgo</span>
+            <div id="prob-value" class="prob-value tabular">--%</div>
+          </div>
+
+          <div class="gauge-wrapper" aria-hidden="true">
+            <div class="gauge-track">
+              <div id="gauge-fill" class="gauge-fill" style="width: 0%;"></div>
+              <div id="gauge-threshold" class="gauge-threshold" style="left: 30%;"></div>
+            </div>
+            <div class="gauge-labels tabular">
+              <span>0%</span>
+              <span id="gauge-threshold-label">Umbral 30%</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <div id="classification-box" class="classification-box">
+            <div id="classification-title" class="classification-title"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
